@@ -21,19 +21,7 @@ spring:
     port: 5672
     username: guest
     password: guest
-<<<<<<< HEAD
-  kafka:
-    bootstrap-servers: localhost:9092
-    producer:
-      acks: all
-      properties:
-        enable.idempotence: true
-        max.block.ms: 3000
-        request.timeout.ms: 5000
-        delivery.timeout.ms: 10000
-=======
 
->>>>>>> d6eaeb6a542a484913449db83f8fbf497fabd481
   security:
     oauth2:
       resourceserver:

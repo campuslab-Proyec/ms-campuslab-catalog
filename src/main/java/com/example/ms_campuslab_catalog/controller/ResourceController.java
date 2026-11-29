@@ -30,12 +30,8 @@ public class ResourceController {
     private final ResourceService resourceService;
     private final KafkaCatalogProducer kafkaProducer;
 
-<<<<<<< HEAD
-    public ResourceController(ResourceRepository repository, ResourceService resourceService,
-=======
     public ResourceController(ResourceRepository repository,
                               ResourceService resourceService,
->>>>>>> d6eaeb6a542a484913449db83f8fbf497fabd481
                               KafkaCatalogProducer kafkaProducer) {
         this.repository = repository;
         this.resourceService = resourceService;
@@ -56,11 +52,7 @@ public class ResourceController {
 
     @PostMapping
     public ResponseEntity<Resource> createResource(@RequestBody Resource resource) {
-<<<<<<< HEAD
-        resource.setId(null); // evita que un POST con id sobrescriba un registro existente
-=======
         resource.setId(null); // Evita que un POST con id sobrescriba un registro existente
->>>>>>> d6eaeb6a542a484913449db83f8fbf497fabd481
         Resource saved = resourceService.createResource(resource);
         kafkaProducer.publishUpsert(saved);
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);

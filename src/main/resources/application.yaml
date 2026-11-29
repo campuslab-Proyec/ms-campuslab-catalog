@@ -7,19 +7,21 @@ spring:
     username: ${DB_USER:root}
     password: ${DB_PASSWORD:}
     driver-class-name: com.mysql.cj.jdbc.Driver
-    
+
   jpa:
     hibernate:
-      ddl-auto: update 
+      ddl-auto: update
     properties:
       hibernate:
         format_sql: true
     show-sql: true
+
   rabbitmq:
     host: ${SPRING_RABBITMQ_HOST:localhost}
     port: 5672
     username: guest
     password: guest
+<<<<<<< HEAD
   kafka:
     bootstrap-servers: localhost:9092
     producer:
@@ -29,6 +31,9 @@ spring:
         max.block.ms: 3000
         request.timeout.ms: 5000
         delivery.timeout.ms: 10000
+=======
+
+>>>>>>> d6eaeb6a542a484913449db83f8fbf497fabd481
   security:
     oauth2:
       resourceserver:
@@ -38,6 +43,18 @@ spring:
           audiences:
             - 8d19bb45-1842-43ce-b76c-4513b979df81
             - api://8d19bb45-1842-43ce-b76c-4513b979df81
+
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+      properties:
+        enable.idempotence: true
+        max.block.ms: 3000
+        request.timeout.ms: 5000
+        delivery.timeout.ms: 10000
 
 # Exchange y routing keys hacia las colas de ms-campuslab-notify (deben coincidir con su application.yaml)
 campuslab:
